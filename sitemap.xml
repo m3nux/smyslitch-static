@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPA: одна каноническая страница; маршрутная витрина (welcome) — та же
+     точка входа. WA-14, канон релиза smyslitch.online. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://smyslitch.online/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+</urlset>

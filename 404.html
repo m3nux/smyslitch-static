@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Смыслич: уточнение запроса, расклад на seed'е от пользователя, толкование"
+    />
+    <meta name="theme-color" content="#f5f7f9" />
+    <!-- WA-14: канон релиза smyslitch.online (переезд с tarot.panarkadia.ru) -->
+    <link rel="canonical" href="https://smyslitch.online/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Смыслич" />
+    <meta property="og:title" content="Смыслич" />
+    <meta
+      property="og:description"
+      content="Карты — не предсказание. Читаем и объясняем текст карт."
+    />
+    <meta property="og:url" content="https://smyslitch.online/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="https://smyslitch.online/icons/icon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Смыслич</title>
+    <!-- Cloudflare Web Analytics (P-6 слой 2): сниппет перенесён в main.tsx и
+         вставляется ПОСЛЕ монтирования (P-8) — отказ маяка не должен блокировать
+         приложение и триггерить boot-recovery. -->
+    <script type="module" crossorigin src="/assets/index-DlVCg9bk.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BzrEV9Tl.css">
+  <link rel="manifest" href="/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <!--
+      Boot-recovery (урок «с телефона не открывается», 2026-12-08): если главный
+      модуль не загрузился (устаревший шелл ссылается на исчезнувший бандл → 404,
+      либо сбой/затык сети на сотовом пути) — #root остаётся пустым (белый экран).
+      Страховка: по ошибке загрузки скрипта или таймауту монтирования форсируем
+      обновление service worker и однократную перезагрузку. Защита от цикла —
+      sessionStorage-флаг (сбрасывается в main.tsx ПОСЛЕ первого рендера, P-8).
+      P-8: страховка реагирует только на ошибку СВОЕГО скрипта приложения
+      (/assets/index-… в prod, /src/main… в dev) — сторонние скрипты (маяк
+      Cloudflare Web Analytics и любые другие) перезагрузку не триггерят.
+    -->
+    <script>
+      ;(function () {
+        var FLAG = 'smyslitch-boot-recovered'
+        var done = false
+        function recover() {
+          if (done) return
+          try {
+            if (sessionStorage.getItem(FLAG)) return
+            sessionStorage.setItem(FLAG, '1')
+          } catch (e) {}
+          done = true
+          // Cache-bust: новый URL обходит устаревший HTTP-кэш index.html
+          // (иначе reload вернул бы тот же шелл со ссылкой на исчезнувший бандл).
+          var fresh = location.pathname + '?_boot=' + Date.now() + location.hash
+          var reload = function () {
+            try {
+              location.replace(fresh)
+            } catch (e) {}
+          }
+          try {
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+              navigator.serviceWorker.getRegistration().then(function (reg) {
+                if (reg && reg.update) {
+                  try {
+                    reg.update()
+                  } catch (e) {}
+                }
+                setTimeout(reload, 500)
+              }, reload)
+            } else {
+              reload()
+            }
+          } catch (e) {
+            reload()
+          }
+        }
+        window.addEventListener(
+          'error',
+          function (e) {
+            var t = e.target
+            if (!t || t.tagName !== 'SCRIPT') return
+            // P-8: только свой скрипт приложения; сторонние (CF-маяк и пр.)
+            // не должны запускать boot-recovery.
+            var src = t.src || ''
+            var own =
+              src.indexOf(location.origin + '/assets/index-') === 0 ||
+              src.indexOf(location.origin + '/src/main') === 0
+            if (!own) return
+            var root = document.getElementById('root')
+            if (!root || root.childElementCount === 0) recover()
+          },
+          true,
+        )
+        setTimeout(function () {
+          var root = document.getElementById('root')
+          if (!root || root.childElementCount === 0) recover()
+        }, 8000)
+      })()
+    </script>
+  </body>
+</html>

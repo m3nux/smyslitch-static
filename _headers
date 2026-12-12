@@ -1,0 +1,5 @@
+# Заголовки статики (Workers static assets, WA-14): у зоны .online нет
+# HSTS-preload, который давал бы .app — Strict-Transport-Security обязателен
+# явно. Проверка — фаза 0f в scripts/e2e-prod.py.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
