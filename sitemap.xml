@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Карта сайта. Лендинги — отдельная статика вне SPA-роутера (ТЗ v3 §1.2
+     п.1), генерирует scripts/build-landings.mjs; приоритет 1.0 по ТЗ v3 §5.3.
+     /welcome здесь нет: страница закрыта noindex (ТЗ v3 §1.2 п.4) и не должна
+     конкурировать с четырьмя SEO-ветками.
+     Корень / тоже исключён (решение владельца 20.12): для гостя он ведёт на
+     /welcome (noindex), краулинговый бюджет на редирект не тратим — в карте
+     только 4 целевых лендинга. Прежний приоритет / ≥0.8 (TASK-GEO-VIA-I-META
+     §А.6) отменён этим решением.
+     WA-14, канон релиза smyslitch.online. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://smyslitch.online/sanity</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://smyslitch.online/psy</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://smyslitch.online/taro</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://smyslitch.online/esoterica</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
